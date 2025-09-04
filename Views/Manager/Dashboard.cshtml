@@ -1,0 +1,53 @@
+
+@model GreenPlateMVC.ViewModels.ManagerDashboardViewModel
+@{
+    ViewData["Title"] = "Manager Dashboard";
+}
+<h3 class="mb-3">@Model.Title</h3>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fw-bold">Total Bookings</div>
+      <div class="display-6">@Model.TotalBookings</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fw-bold">Small</div>
+      <div class="display-6">@Model.SmallCount</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fw-bold">Medium</div>
+      <div class="display-6">@Model.MediumCount</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center"><div class="card-body">
+      <div class="fw-bold">Large</div>
+      <div class="display-6">@Model.LargeCount</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <h5>Portion Distribution</h5>
+    <canvas id="portionChart"></canvas>
+  </div>
+</div>
+
+<script>
+  const ctx = document.getElementById('portionChart');
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Small', 'Medium', 'Large'],
+      datasets: [{
+        data: [@Model.SmallCount, @Model.MediumCount, @Model.LargeCount]
+      }]
+    }
+  });
+</script>

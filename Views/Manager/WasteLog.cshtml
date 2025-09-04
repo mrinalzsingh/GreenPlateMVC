@@ -1,0 +1,41 @@
+
+@model GreenPlateMVC.Models.WasteLog
+@{
+    ViewData["Title"] = "Waste Logging";
+}
+<h3 class="mb-3">Waste Logging</h3>
+
+@if (TempData["WasteSaved"] != null)
+{
+    <div class="alert alert-success">@TempData["WasteSaved"]</div>
+}
+
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label asp-for="Date" class="form-label"></label>
+    <input asp-for="Date" type="date" class="form-control" />
+    <span asp-validation-for="Date" class="text-danger"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="RiceKg" class="form-label"></label>
+    <input asp-for="RiceKg" class="form-control" />
+    <span asp-validation-for="RiceKg" class="text-danger"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="CurryLitres" class="form-label"></label>
+    <input asp-for="CurryLitres" class="form-control" />
+    <span asp-validation-for="CurryLitres" class="text-danger"></span>
+  </div>
+  <div class="col-md-4">
+    <label asp-for="RotiCount" class="form-label"></label>
+    <input asp-for="RotiCount" class="form-control" />
+    <span asp-validation-for="RotiCount" class="text-danger"></span>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-success">Submit Report</button>
+  </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

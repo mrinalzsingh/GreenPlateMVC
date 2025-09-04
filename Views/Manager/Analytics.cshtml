@@ -1,0 +1,36 @@
+
+@{
+    ViewData["Title"] = "Analytics";
+    var dates = (string[])ViewBag.Dates;
+    var rice = (double[])ViewBag.Rice;
+    var curry = (double[])ViewBag.Curry;
+    var roti = (double[])ViewBag.Roti;
+}
+<h3 class="mb-3">Weekly Trend</h3>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <canvas id="trendChart"></canvas>
+  </div>
+</div>
+
+<div class="alert alert-info">@ViewBag.Insight</div>
+
+<script>
+const labels = @System.Text.Json.JsonSerializer.Serialize(dates);
+const rice = @System.Text.Json.JsonSerializer.Serialize(rice);
+const curry = @System.Text.Json.JsonSerializer.Serialize(curry);
+const roti = @System.Text.Json.JsonSerializer.Serialize(roti);
+
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [
+      { label: 'Rice (kg)', data: rice },
+      { label: 'Curry (L)', data: curry },
+      { label: 'Roti (count)', data: roti }
+    ]
+  }
+});
+</script>

@@ -1,0 +1,11 @@
+
+@model GreenPlateMVC.Models.MealBooking
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+<div class="text-center">
+    <h2>Meal booked successfully!</h2>
+    <p>Booking ID: <strong>@Model.Id</strong></p>
+    <p>@Model.MealDate.ToString("dd MMM yyyy") — @Model.MealType — @Model.Portion</p>
+    <a class="btn btn-success" href="/Student/Dashboard">Back to Dashboard</a>
+</div>

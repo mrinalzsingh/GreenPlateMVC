@@ -1,0 +1,55 @@
+
+@model GreenPlateMVC.ViewModels.BookMealViewModel
+@using GreenPlateMVC.Models
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="mb-3">Book Today's Meal</h4>
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="alert alert-warning">@Model.Message</div>
+        }
+        <form method="post" asp-action="BookMeal">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date</label>
+              <input asp-for="MealDate" type="date" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Meal Type</label>
+              <select asp-for="MealType" class="form-select">
+                <option value="@MealType.Lunch">Lunch</option>
+                <option value="@MealType.Dinner">Dinner</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+              <label class="form-label">Portion Size</label>
+              <select asp-for="Portion" class="form-select">
+                <option value="@PortionSize.Small">Small</option>
+                <option value="@PortionSize.Medium">Medium</option>
+                <option value="@PortionSize.Large">Large</option>
+              </select>
+          </div>
+          <button class="btn btn-success">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <h5>My Stats</h5>
+        <p class="mb-1">Bookings this week: <strong>@ViewBag.BookingsThisWeek</strong></p>
+        <p class="mb-3">You saved <strong>@ViewBag.PlatesSaved</strong> plates this week 🎉</p>
+        <div class="progress" role="progressbar" aria-label="Target" aria-valuenow="@(Math.Min((int)(ViewBag.PlatesSaved*10),100))" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar bg-success" style="width:@(Math.Min((int)(ViewBag.PlatesSaved*10),100))%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+
+@{
+    ViewData["Title"] = "Impact";
+}
+<h2 class="mb-4">Impact</h2>
+<div class="row text-center">
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h5>Total Bookings</h5>
+      <div class="display-6">@ViewBag.TotalBookings</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h5>Rice Waste (kg)</h5>
+      <div class="display-6">@((double)ViewBag.TotalWasteRice)</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h5>Curry Waste (L)</h5>
+      <div class="display-6">@((double)ViewBag.TotalWasteCurry)</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card"><div class="card-body">
+      <h5>Roti Waste</h5>
+      <div class="display-6">@((int)ViewBag.TotalWasteRoti)</div>
+    </div></div>
+  </div>
+</div>
